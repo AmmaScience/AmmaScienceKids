@@ -30,7 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Amma Science Kids Admin')
             ->brandLogo(asset('img/Logo.png'))
             ->brandLogoHeight('2.5rem')
-            ->favicon(asset('favicon.ico'))
+            ->favicon(asset('img/Logo.png'))
             ->colors([
                 'primary' => Color::hex('#0c4185'),
             ])

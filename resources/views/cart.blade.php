@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Keranjang Belanja - Amma Science Kids</title>
+         @include('partials.tabicon')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans antialiased bg-[#f8fbff] text-[#44474e] min-h-screen flex flex-col justify-between">
