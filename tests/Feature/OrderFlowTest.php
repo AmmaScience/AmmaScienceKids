@@ -44,6 +44,82 @@ class OrderFlowTest extends TestCase
         $this->assertEquals(1, session('cart')[(string) $program->id]['quantity']);
     }
 
+    public function test_ended_program_cannot_be_added_to_cart(): void
+    {
+    $this->travelTo('2026-11-20 10:00:00');
+
+    $program = Program::factory()->create([
+        'start_date' => '2026-11-01',
+        'end_date' => '2026-11-19',
+    ]);
+
+    $this->from(route('program.detail', $program->slug))
+        ->post(route('cart.add'), ['program_id' => $program->id])
+        ->assertRedirect(route('program.detail', $program->slug))
+        ->assertSessionHasErrors('program');
+
+    $this->assertFalse(session()->has('cart'));
+    }
+
+    public function test_program_can_still_be_added_on_its_end_date(): void
+    {
+        $this->travelTo('2026-11-19 23:00:00');
+
+        $program = Program::factory()->create([
+            'start_date' => '2026-11-01',
+            'end_date' => '2026-11-19',
+        ]);
+
+        $this->post(route('cart.add'), ['program_id' => $program->id])
+            ->assertRedirect(route('cart.index'));
+
+        $this->assertArrayHasKey((string) $program->id, session('cart'));
+    }
+
+    public function test_inactive_program_cannot_be_added_to_cart(): void
+    {
+        $program = Program::factory()->create(['is_active' => false]);
+
+        $this->post(route('cart.add'), ['program_id' => $program->id])
+            ->assertSessionHasErrors('program');
+
+        $this->assertFalse(session()->has('cart'));
+    }
+
+    public function test_program_that_ended_after_being_added_is_removed_at_checkout(): void
+    {
+        $this->travelTo('2026-11-20 10:00:00');
+
+        $program = Program::factory()->create([
+            'title' => 'Program Sudah Lewat',
+            'end_date' => '2026-11-19',
+        ]); 
+
+        $cart = [
+            (string) $program->id => [
+                'id' => $program->id,
+                'program_id' => $program->id,
+                'title' => $program->title,
+                'category' => null,
+                'image' => null,
+                'subtitle' => null,
+                'price' => 55000,
+                'quantity' => 1,
+            ],
+        ];
+
+        $this->withSession(['cart' => $cart])
+            ->post(route('checkout.store'), [
+                'customer_name' => 'Budi Santoso',
+                'customer_phone' => '081234567890',
+                'customer_email' => 'budi@example.com',
+            ])
+            ->assertRedirect(route('cart.index'))
+            ->assertSessionHas('warning');
+
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertArrayNotHasKey((string) $program->id, session('cart', []));
+    }
     public function test_cart_rejects_quantities_above_the_per_program_limit(): void
     {
         $program = Program::create([
@@ -225,11 +301,19 @@ class OrderFlowTest extends TestCase
 
     public function test_checkout_page_renders_with_cart_items(): void
     {
+        $program = Program::create([
+            'title' => 'Roadshow Sekolah: Energi Kinetik',
+            'slug' => 'roadshow-sekolah-energi-kinetik',
+            'category' => 'Fisika',
+            'price' => 55000,
+            'is_active' => true,
+        ]);
+
         $cart = [
-            '1' => [
-                'id' => 1,
-                'program_id' => 1,
-                'title' => 'Roadshow Sekolah: Energi Kinetik',
+            (string) $program->id => [
+                'id' => $program->id,
+                'program_id' => $program->id,
+                'title' => $program->title,
                 'category' => 'Fisika',
                 'image' => null,
                 'subtitle' => 'Target: SD/MI',

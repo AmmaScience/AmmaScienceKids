@@ -233,4 +233,18 @@ class ProgramAndGalleryFeatureTest extends TestCase
 
         $this->assertTrue($response->json('has_more'));
     }
+    public function test_detail_page_shows_ended_label_instead_of_order_button(): void
+    {
+        $this->travelTo('2026-11-20 10:00:00');
+
+        $program = Program::factory()->create([
+            'start_date' => '2026-11-01',
+            'end_date' => '2026-11-19',
+        ]);
+
+        $this->get(route('program.detail', $program->slug))
+            ->assertOk()
+            ->assertSee('Program Sudah Berakhir')
+            ->assertDontSee('Pesan Program Ini');
+    }
 }

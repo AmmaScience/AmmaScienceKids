@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Program;
 use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Http\RedirectResponse;
@@ -11,6 +12,28 @@ use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
+    /**
+    * Remove items whose program is inactive, ended, or deleted.
+    *
+    * @param  array<string, array<string, mixed>>  $cart
+    * @return array{0: array<string, array<string, mixed>>, 1: list<string>}
+    */
+    private function removeUnavailableItems(array $cart): array
+    {
+        $ids = collect($cart)->pluck('program_id')->filter()->all();
+        $programs = Program::whereIn('id', $ids)->get()->keyBy('id');
+        $removed = [];
+
+        foreach ($cart as $key => $item) {
+            $program = $programs->get($item['program_id'] ?? null);
+
+            if (! $program || ! $program->isPurchasable()) {
+                $removed[] = $item['title'] ?? 'Program';
+                unset($cart[$key]);
+            }
+        }
+        return [$cart, $removed];
+    }
     /**
      * Tampilkan halaman checkout.
      */
@@ -26,6 +49,14 @@ class CheckoutController extends Controller
             return redirect()->route('cart.index')->with('warning', 'Periksa kembali jumlah item di keranjang sebelum checkout.');
         }
 
+        [$cart, $removed] = $this->removeUnavailableItems($cart);
+        if ($removed !== []) {
+            session()->put('cart', $cart);
+
+            return redirect()->route('cart.index')
+                ->with('warning', 'Program berikut sudah berakhir dan dihapus dari keranjang: '.implode(', ', $removed).'.');
+        }
+        
         $subtotal = 0;
         foreach ($cart as $item) {
             $subtotal += ($item['price'] * $item['quantity']);
@@ -58,6 +89,14 @@ class CheckoutController extends Controller
 
         if (! $this->cartQuantitiesAreValid($cart)) {
             return redirect()->route('cart.index')->with('warning', 'Periksa kembali jumlah item di keranjang sebelum checkout.');
+        }
+        
+        [$cart, $removed] = $this->removeUnavailableItems($cart);
+        if ($removed !== []) {
+            session()->put('cart', $cart);
+
+            return redirect()->route('cart.index')
+                ->with('warning', 'Program berikut sudah berakhir dan dihapus dari keranjang: '.implode(', ', $removed).'.');
         }
 
         $validated = $request->validate([

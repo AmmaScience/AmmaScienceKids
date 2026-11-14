@@ -33,4 +33,16 @@ class Program extends Model
             'is_active' => 'boolean',
         ];
     }
+        public function isPurchasable(): bool
+    {
+        if (! $this->is_active) {
+            return false;
+        }
+
+        if ($this->end_date && $this->end_date->copy()->endOfDay()->isPast()) {
+            return false;
+        }
+
+        return true;
+    }
 }
