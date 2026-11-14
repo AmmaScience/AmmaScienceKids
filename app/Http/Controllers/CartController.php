@@ -74,6 +74,10 @@ class CartController extends Controller
         ]);
 
         $program = Program::findOrFail($validated['program_id']);
+        if (! $program->isPurchasable()) {
+            return redirect()->back()
+                ->withErrors(['program' => 'Program ini sudah berakhir dan tidak dapat dipesan.']);
+        }
         $cart = session()->get('cart', []);
         $id = (string) $program->id;
         $quantity = $validated['quantity'] ?? 1;

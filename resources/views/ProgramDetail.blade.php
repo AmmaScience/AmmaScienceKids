@@ -1,6 +1,3 @@
-<div>
-    <!-- Act only according to that maxim whereby you can, at the same time, will that it should become a universal law. - Immanuel Kant -->
-</div>
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -125,14 +122,20 @@
                                     @endif
                                 </p>
                             </div>
-                            <form action="{{ route('cart.add') }}" method="POST" class="w-full sm:w-auto">
-                                @csrf
-                                <input type="hidden" name="program_id" value="{{ $program->id }}">
-                                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#e95605] hover:bg-[#cc4a0f] text-white font-bold px-7 py-3.5 rounded-full transition shadow-sm">
-                                    Pesan Program Ini
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                                </button>
-                            </form>
+                            @if ($program->isPurchasable())
+                                <form action="{{ route('cart.add') }}" method="POST" class="w-full sm:w-auto">
+                                    @csrf
+                                    <input type="hidden" name="program_id" value="{{ $program->id }}">
+                                    <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#e95605] hover:bg-[#cc4a0f] text-white font-bold px-7 py-3.5 rounded-full transition shadow-sm">
+                                        Pesan Program Ini
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                    </button>
+                                </form>
+                            @else
+                                <span class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-200 text-gray-500 font-bold px-7 py-3.5 rounded-full cursor-not-allowed" aria-disabled="true">
+                                    Program Sudah Berakhir
+                                </span>
+                            @endif
                         </div>
                     </div>
                 </div>
