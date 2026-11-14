@@ -1,6 +1,8 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/bermains/public_html/
-    - /bin/cp -R ./* $DEPLOYPATH
-    - if [ -f .htaccess ]; then /bin/cp .htaccess $DEPLOYPATH; fi
+    - export APPPATH=$HOME/laravel
+    - export PUBLICPATH=$HOME/public_html
+    - 'for f in *; do case "$f" in public|storage|vendor|node_modules) ;; *) /bin/cp -R "$f" $APPPATH/ ;; esac; done'
+    - 'for f in public/* public/.htaccess; do [ -e "$f" ] && [ "$(basename "$f")" != "index.php" ] && /bin/cp -R "$f" $PUBLICPATH/; done; true'
+    - 'cd $APPPATH && php artisan optimize:clear || true'
