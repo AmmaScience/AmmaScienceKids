@@ -9,6 +9,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\PurchaseHistoryController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,13 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'storeRegister'])->middleware('throttle:5,1,register')->name('register.store');
     Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google');
     Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+
+    // Lupa Password / Password Reset
+    Route::get('/forgot-password', [PasswordResetController::class, 'createForgot'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'storeForgot'])->middleware('throttle:5,1,forgot-password')->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'createReset'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'storeReset'])->middleware('throttle:5,1,reset-password')->name('password.update');
+    Route::redirect('/lupa-password', '/forgot-password');
 });
 
 Route::post('/logout', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
