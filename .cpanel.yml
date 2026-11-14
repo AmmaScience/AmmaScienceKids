@@ -1,5 +1,6 @@
-   ---
-   deployment:
-     tasks:
-       - export DEPLOYPATH=/home/CPANELUSER/public_html/
-       - /bin/rsync -av --exclude='.git' --exclude='.cpanel.yml' --exclude='.env' --exclude='.github' ./ $DEPLOYPATH
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/CPANELUSER/public_html/
+    - /bin/cp -R ./* $DEPLOYPATH
+    - if [ -f .htaccess ]; then /bin/cp .htaccess $DEPLOYPATH; fi
