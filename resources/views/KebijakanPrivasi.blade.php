@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+         @include('partials.tabicon')
     <title>Kebijakan Privasi - Amma Science Kids</title>
     <meta name="description" content="Kebijakan Privasi Amma Science Kids: data apa yang kami kumpulkan, bagaimana kami menggunakannya, dan hak Anda.">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
