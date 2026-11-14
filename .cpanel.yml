@@ -1,6 +1,6 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/CPANELUSER/public_html/
+    - export DEPLOYPATH=/home/bermains/public_html/
     - /bin/cp -R ./* $DEPLOYPATH
     - if [ -f .htaccess ]; then /bin/cp .htaccess $DEPLOYPATH; fi
