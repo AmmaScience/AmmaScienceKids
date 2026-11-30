@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Gallery;
+use App\Models\GalleryCategory;
 use Illuminate\Database\Seeder;
 
 class GallerySeeder extends Seeder
@@ -88,6 +89,10 @@ class GallerySeeder extends Seeder
         ];
 
         foreach ($galleries as $item) {
+            $item['gallery_category_id'] = GalleryCategory::query()
+                ->where('name', $item['category'])
+                ->value('id');
+
             Gallery::firstOrCreate(
                 ['title' => $item['title']],
                 $item
