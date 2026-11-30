@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\GalleryResource\Pages;
 use App\Models\Gallery;
+use App\Models\GalleryCategory;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -32,16 +33,11 @@ class GalleryResource extends Resource
                             ->label('Judul Foto / Kegiatan')
                             ->required()
                             ->maxLength(255),
-                        Forms\Components\Select::make('category')
+                        Forms\Components\Select::make('gallery_category_id')
                             ->label('Kategori Kegiatan')
-                            ->options([
-                                'Eksperimen' => 'Eksperimen',
-                                'Workshop' => 'Workshop',
-                                'Family Learning' => 'Family Learning',
-                                'Event Festival' => 'Event Festival',
-                                'Lainnya' => 'Lainnya',
-                            ])
-                            ->default('Eksperimen')
+                            ->relationship('galleryCategory', 'name')
+                            ->searchable()
+                            ->preload()
                             ->required(),
                         Forms\Components\FileUpload::make('image')
                             ->label('File Foto')
@@ -72,16 +68,9 @@ class GalleryResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->weight('bold'),
-                Tables\Columns\TextColumn::make('category')
+                Tables\Columns\SelectColumn::make('gallery_category_id')
                     ->label('Kategori')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'Eksperimen' => 'success',
-                        'Workshop' => 'warning',
-                        'Family Learning' => 'info',
-                        'Event Festival' => 'danger',
-                        default => 'gray',
-                    })
+                    ->options(fn (): array => GalleryCategory::query()->orderBy('name')->pluck('name', 'id')->all())
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Waktu Unggah')
@@ -89,15 +78,9 @@ class GalleryResource extends Resource
                     ->sortable(),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')
+                Tables\Filters\SelectFilter::make('gallery_category_id')
                     ->label('Kategori')
-                    ->options([
-                        'Eksperimen' => 'Eksperimen',
-                        'Workshop' => 'Workshop',
-                        'Family Learning' => 'Family Learning',
-                        'Event Festival' => 'Event Festival',
-                        'Lainnya' => 'Lainnya',
-                    ]),
+                    ->relationship('galleryCategory', 'name'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

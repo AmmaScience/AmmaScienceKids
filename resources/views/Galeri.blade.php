@@ -82,37 +82,76 @@
                 </p>
 
                 {{-- Filter Buttons --}}
-                <div id="galleryFilter" class="flex flex-wrap justify-center gap-3 pt-2">
+                <div id="galleryFilter" class="pt-2">
                     @php
-                        $filterOptions = [
-                            ['label' => 'Semua', 'color' => '#006b58', 'text' => '#006b58'],
-                            ['label' => 'Eksperimen', 'color' => '#00c9a7', 'text' => '#00c9a7'],
-                            ['label' => 'Workshop', 'color' => '#ff9583', 'text' => '#ac3323'],
-                            ['label' => 'Science Festival', 'color' => '#745ffb', 'text' => '#52006b'],
-                            ['label' => 'Roadshow', 'color' => '#ff061b', 'text' => '#6b0000'],
+                        $filterColors = [
+                            ['color' => '#006b58', 'text' => '#006b58'],
+                            ['color' => '#00c9a7', 'text' => '#006b58'],
+                            ['color' => '#ff9583', 'text' => '#ac3323'],
+                            ['color' => '#745ffb', 'text' => '#52006b'],
+                            ['color' => '#ffb703', 'text' => '#6b4c00'],
                         ];
+                        $initialCategories = array_slice($categories, 0, 6);
+                        $remainingCategories = array_slice($categories, 6);
+                        $showAllCategories = in_array($selectedCategory, $remainingCategories, true);
                     @endphp
 
-                    @foreach ($filterOptions as $filter)
-                        @php
-                            $isActive = ($selectedCategory === $filter['label']) || (! $selectedCategory && $filter['label'] === 'Semua');
-                        @endphp
-                        @if ($isActive)
-                            <a href="{{ route('galeri', ['kategori' => $filter['label']]) }}"
-                               class="border-2 text-white text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full shadow-md transition"
-                               style="background-color: {{ $filter['color'] }}; border-color: {{ $filter['color'] }}">
-                                {{ $filter['label'] }}
-                            </a>
-                        @else
-                            <a href="{{ route('galeri', ['kategori' => $filter['label']]) }}"
-                               class="bg-[#fbf9f1] border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full transition hover:text-white"
-                               style="border-color: {{ $filter['color'] }}; color: {{ $filter['text'] }}"
-                               onmouseover="this.style.backgroundColor='{{ $filter['color'] }}'; this.style.color='#fff'"
-                               onmouseout="this.style.backgroundColor='#fbf9f1'; this.style.color='{{ $filter['text'] }}'">
-                                {{ $filter['label'] }}
-                            </a>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        @foreach ($initialCategories as $index => $category)
+                            @php
+                                $filterColor = $filterColors[$index % count($filterColors)];
+                                $isActive = $selectedCategory === $category;
+                            @endphp
+                            @if ($isActive)
+                                <a href="{{ route('galeri', $category === 'Semua' ? [] : ['kategori' => $category]) }}"
+                                   class="border-2 text-white text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full shadow-md transition"
+                                   style="background-color: {{ $filterColor['color'] }}; border-color: {{ $filterColor['color'] }}">
+                                    {{ $category }}
+                                </a>
+                            @else
+                                <a href="{{ route('galeri', $category === 'Semua' ? [] : ['kategori' => $category]) }}"
+                                   class="bg-[#fbf9f1] border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full transition hover:text-white"
+                                   style="border-color: {{ $filterColor['color'] }}; color: {{ $filterColor['text'] }}"
+                                   onmouseover="this.style.backgroundColor='{{ $filterColor['color'] }}'; this.style.color='#fff'"
+                                   onmouseout="this.style.backgroundColor='#fbf9f1'; this.style.color='{{ $filterColor['text'] }}'">
+                                    {{ $category }}
+                                </a>
+                            @endif
+                        @endforeach
+
+                        @if (count($remainingCategories) > 0)
+                            <button type="button" id="toggle-gallery-categories" aria-expanded="{{ $showAllCategories ? 'true' : 'false' }}" aria-controls="extra-gallery-categories"
+                                    class="border-2 border-[#006b58] bg-[#006b58] text-white text-sm font-bold tracking-[0.05em] px-5 py-2.5 rounded-full shadow-md transition hover:bg-[#005243]">
+                                {{ $showAllCategories ? 'Tutup' : 'Lainnya' }}
+                            </button>
                         @endif
-                    @endforeach
+                    </div>
+
+                    @if (count($remainingCategories) > 0)
+                        <div id="extra-gallery-categories" class="{{ $showAllCategories ? '' : 'hidden' }} mt-3 flex flex-wrap justify-center gap-3">
+                            @foreach ($remainingCategories as $index => $category)
+                                @php
+                                    $categoryIndex = $index + 6;
+                                    $filterColor = $filterColors[$categoryIndex % count($filterColors)];
+                                @endphp
+                                @if ($selectedCategory === $category)
+                                    <a href="{{ route('galeri', ['kategori' => $category]) }}"
+                                       class="border-2 text-white text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full shadow-md transition"
+                                       style="background-color: {{ $filterColor['color'] }}; border-color: {{ $filterColor['color'] }}">
+                                        {{ $category }}
+                                    </a>
+                                @else
+                                    <a href="{{ route('galeri', ['kategori' => $category]) }}"
+                                       class="bg-[#fbf9f1] border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full transition hover:text-white"
+                                       style="border-color: {{ $filterColor['color'] }}; color: {{ $filterColor['text'] }}"
+                                       onmouseover="this.style.backgroundColor='{{ $filterColor['color'] }}'; this.style.color='#fff'"
+                                       onmouseout="this.style.backgroundColor='#fbf9f1'; this.style.color='{{ $filterColor['text'] }}'">
+                                        {{ $category }}
+                                    </a>
+                                @endif
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
             </div>
         </section>
@@ -123,14 +162,15 @@
 
                 @forelse ($galleries as $item)
                     @php
-                        $badgeBg = match ($item->category) {
+                        $categoryName = $item->galleryCategory?->name ?? $item->category;
+                        $badgeBg = match ($categoryName) {
                             'Eksperimen' => '#00c9a7',
                             'Workshop' => '#ff9583',
                             'Science Festival' => '#745ffb',
                             'Roadshow' => '#ff061b',
                             default => '#5ffbd6',
                         };
-                        $badgeText = match ($item->category) {
+                        $badgeText = match ($categoryName) {
                             'Eksperimen' => '#002019',
                             'Workshop' => '#87180c',
                             'Science Festival' => '#ffffff',
@@ -139,16 +179,16 @@
                         };
                         $imageSrc = $item->image ? asset('storage/' . $item->image) : asset('img/Kids1.png');
                     @endphp
-                    <div onclick="openGalleryModal('{{ addslashes($item->title) }}', '{{ $imageSrc }}', '{{ addslashes($item->category ?? 'Kegiatan') }}', '{{ addslashes($item->description ?? '') }}')"
+                    <div onclick="openGalleryModal('{{ addslashes($item->title) }}', '{{ $imageSrc }}', '{{ addslashes($categoryName ?? 'Kegiatan') }}', '{{ addslashes($item->description ?? '') }}')"
                          class="gallery-item bg-[#fbf9f1] border-2 rounded-2xl overflow-hidden flex flex-col shadow-sm hover:-translate-y-1 hover:shadow-md transition duration-200 cursor-pointer group"
                          style="border-color: {{ $badgeBg }}">
                         <div class="relative h-36 sm:h-44 lg:h-48 bg-[#e4e3db] overflow-hidden">
                             <img src="{{ $imageSrc }}"
                                  alt="{{ $item->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                            @if ($item->category)
+                            @if ($categoryName)
                                 <span class="absolute top-4 left-4 text-xs font-bold px-3 py-1 rounded-full shadow-sm"
                                       style="background-color: {{ $badgeBg }}; color: {{ $badgeText }}">
-                                    {{ $item->category }}
+                                    {{ $categoryName }}
                                 </span>
                             @endif
                         </div>
@@ -230,6 +270,15 @@
             if (!filter) return;
 
             filter.addEventListener('click', function (event) {
+                const toggleButton = event.target.closest('#toggle-gallery-categories');
+                if (toggleButton) {
+                    const isExpanded = toggleButton.getAttribute('aria-expanded') === 'true';
+                    toggleButton.setAttribute('aria-expanded', String(!isExpanded));
+                    toggleButton.innerText = isExpanded ? 'Lainnya' : 'Tutup';
+                    document.getElementById('extra-gallery-categories')?.classList.toggle('hidden', isExpanded);
+                    return;
+                }
+
                 const link = event.target.closest('a');
                 if (!link) return;
 
