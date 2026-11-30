@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Gallery;
+use App\Models\GalleryCategory;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -13,10 +14,13 @@ class GalleryController extends Controller
     {
         $selectedCategory = $request->query('kategori', 'Semua');
 
-        $query = Gallery::query();
+        $query = Gallery::query()->with('galleryCategory');
 
         if ($selectedCategory && $selectedCategory !== 'Semua') {
-            $query->where('category', $selectedCategory);
+            $query->where(function ($query) use ($selectedCategory): void {
+                $query->whereHas('galleryCategory', fn ($categoryQuery) => $categoryQuery->where('name', $selectedCategory))
+                    ->orWhere('category', $selectedCategory);
+            });
         }
 
         $query->latest();
@@ -32,7 +36,7 @@ class GalleryController extends Controller
                 $formattedItems[] = [
                     'id' => $item->id,
                     'title' => $item->title,
-                    'category' => $item->category ?? 'Kegiatan',
+                    'category' => $item->galleryCategory?->name ?? $item->category ?? 'Kegiatan',
                     'image' => $item->image ? asset('storage/'.$item->image) : asset('img/Kids1.png'),
                     'description' => $item->description ?? '',
                 ];
@@ -47,13 +51,10 @@ class GalleryController extends Controller
             ]);
         }
 
-        $categories = [
-            'Semua',
-            'Eksperimen',
-            'Workshop',
-            'Science Festival',
-            'Roadshow',
-        ];
+        $categories = array_merge(
+            ['Semua'],
+            GalleryCategory::query()->orderBy('name')->pluck('name')->all(),
+        );
 
         return view('Galeri', [
             'galleries' => $galleries,

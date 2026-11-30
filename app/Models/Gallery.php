@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\GalleryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
@@ -24,7 +25,13 @@ class Gallery extends Model
     protected $fillable = [
         'title',
         'category',
+        'gallery_category_id',
         'image',
         'description',
     ];
+
+    public function galleryCategory(): BelongsTo
+    {
+        return $this->belongsTo(GalleryCategory::class);
+    }
 }

@@ -41,6 +41,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             ProgramSeeder::class,
+            GalleryCategorySeeder::class,
             GallerySeeder::class,
             CategorySeeder::class,
             ArticleSeeder::class,
