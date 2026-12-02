@@ -84,37 +84,38 @@
                 {{-- Filter Buttons --}}
                 <div id="galleryFilter" class="pt-2">
                     @php
-                        $filterColors = [
-                            ['color' => '#006b58', 'text' => '#006b58'],
-                            ['color' => '#00c9a7', 'text' => '#006b58'],
-                            ['color' => '#ff9583', 'text' => '#ac3323'],
-                            ['color' => '#745ffb', 'text' => '#52006b'],
-                            ['color' => '#ffb703', 'text' => '#6b4c00'],
-                        ];
-                        $initialCategories = array_slice($categories, 0, 6);
-                        $remainingCategories = array_slice($categories, 6);
-                        $showAllCategories = in_array($selectedCategory, $remainingCategories, true);
+                        $initialCategories = $categories->take(5);
+                        $remainingCategories = $categories->skip(5);
+                        $showAllCategories = $remainingCategories->contains('name', $selectedCategory);
+                        $isAllActive = $selectedCategory === 'Semua';
                     @endphp
 
                     <div class="flex flex-wrap items-center justify-center gap-3">
-                        @foreach ($initialCategories as $index => $category)
+                        <a href="{{ route('galeri') }}"
+                           class="border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full transition {{ $isAllActive ? 'text-white shadow-md' : 'bg-[#fbf9f1] hover:text-white' }}"
+                           style="background-color: {{ $isAllActive ? '#006b58' : '#fbf9f1' }}; border-color: #006b58; color: {{ $isAllActive ? '#fff' : '#006b58' }}"
+                           onmouseover="this.style.backgroundColor='#006b58'; this.style.color='#fff'"
+                           onmouseout="this.style.backgroundColor='{{ $isAllActive ? '#006b58' : '#fbf9f1' }}'; this.style.color='{{ $isAllActive ? '#fff' : '#006b58' }}'">
+                            Semua
+                        </a>
+
+                        @foreach ($initialCategories as $category)
                             @php
-                                $filterColor = $filterColors[$index % count($filterColors)];
-                                $isActive = $selectedCategory === $category;
+                                $isActive = $selectedCategory === $category->name;
                             @endphp
                             @if ($isActive)
-                                <a href="{{ route('galeri', $category === 'Semua' ? [] : ['kategori' => $category]) }}"
-                                   class="border-2 text-white text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full shadow-md transition"
-                                   style="background-color: {{ $filterColor['color'] }}; border-color: {{ $filterColor['color'] }}">
-                                    {{ $category }}
+                                <a href="{{ route('galeri', ['kategori' => $category->name]) }}"
+                                              class="border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full shadow-md transition"
+                                              style="background-color: {{ $category->color }}; border-color: {{ $category->color }}; color: {{ $category->text_color }}">
+                                    {{ $category->name }}
                                 </a>
                             @else
-                                <a href="{{ route('galeri', $category === 'Semua' ? [] : ['kategori' => $category]) }}"
+                                <a href="{{ route('galeri', ['kategori' => $category->name]) }}"
                                    class="bg-[#fbf9f1] border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full transition hover:text-white"
-                                   style="border-color: {{ $filterColor['color'] }}; color: {{ $filterColor['text'] }}"
-                                   onmouseover="this.style.backgroundColor='{{ $filterColor['color'] }}'; this.style.color='#fff'"
-                                   onmouseout="this.style.backgroundColor='#fbf9f1'; this.style.color='{{ $filterColor['text'] }}'">
-                                    {{ $category }}
+                                   style="border-color: {{ $category->color }}; color: {{ $category->text_color }}"
+                                   onmouseover="this.style.backgroundColor='{{ $category->color }}'; this.style.color='{{ $category->text_color }}'"
+                                   onmouseout="this.style.backgroundColor='#fbf9f1'; this.style.color='{{ $category->text_color }}'">
+                                    {{ $category->name }}
                                 </a>
                             @endif
                         @endforeach
@@ -129,24 +130,23 @@
 
                     @if (count($remainingCategories) > 0)
                         <div id="extra-gallery-categories" class="{{ $showAllCategories ? '' : 'hidden' }} mt-3 flex flex-wrap justify-center gap-3">
-                            @foreach ($remainingCategories as $index => $category)
+                            @foreach ($remainingCategories as $category)
                                 @php
-                                    $categoryIndex = $index + 6;
-                                    $filterColor = $filterColors[$categoryIndex % count($filterColors)];
+                                    $isActive = $selectedCategory === $category->name;
                                 @endphp
-                                @if ($selectedCategory === $category)
-                                    <a href="{{ route('galeri', ['kategori' => $category]) }}"
-                                       class="border-2 text-white text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full shadow-md transition"
-                                       style="background-color: {{ $filterColor['color'] }}; border-color: {{ $filterColor['color'] }}">
-                                        {{ $category }}
+                                @if ($isActive)
+                                    <a href="{{ route('galeri', ['kategori' => $category->name]) }}"
+                                                    class="border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full shadow-md transition"
+                                                    style="background-color: {{ $category->color }}; border-color: {{ $category->color }}; color: {{ $category->text_color }}">
+                                        {{ $category->name }}
                                     </a>
                                 @else
-                                    <a href="{{ route('galeri', ['kategori' => $category]) }}"
+                                    <a href="{{ route('galeri', ['kategori' => $category->name]) }}"
                                        class="bg-[#fbf9f1] border-2 text-sm font-bold tracking-[0.05em] px-7 py-2.5 rounded-full transition hover:text-white"
-                                       style="border-color: {{ $filterColor['color'] }}; color: {{ $filterColor['text'] }}"
-                                       onmouseover="this.style.backgroundColor='{{ $filterColor['color'] }}'; this.style.color='#fff'"
-                                       onmouseout="this.style.backgroundColor='#fbf9f1'; this.style.color='{{ $filterColor['text'] }}'">
-                                        {{ $category }}
+                                       style="border-color: {{ $category->color }}; color: {{ $category->text_color }}"
+                                       onmouseover="this.style.backgroundColor='{{ $category->color }}'; this.style.color='{{ $category->text_color }}'"
+                                       onmouseout="this.style.backgroundColor='#fbf9f1'; this.style.color='{{ $category->text_color }}'">
+                                        {{ $category->name }}
                                     </a>
                                 @endif
                             @endforeach
@@ -162,21 +162,10 @@
 
                 @forelse ($galleries as $item)
                     @php
-                        $categoryName = $item->galleryCategory?->name ?? $item->category;
-                        $badgeBg = match ($categoryName) {
-                            'Eksperimen' => '#00c9a7',
-                            'Workshop' => '#ff9583',
-                            'Science Festival' => '#745ffb',
-                            'Roadshow' => '#ff061b',
-                            default => '#5ffbd6',
-                        };
-                        $badgeText = match ($categoryName) {
-                            'Eksperimen' => '#002019',
-                            'Workshop' => '#87180c',
-                            'Science Festival' => '#ffffff',
-                            'Roadshow' => '#ffffff',
-                            default => '#002019',
-                        };
+                        $category = $item->galleryCategory ?? $categoryMap->get($item->category);
+                        $categoryName = $category?->name ?? $item->category;
+                        $badgeBg = $category?->color ?? '#5ffbd6';
+                        $badgeText = $category?->text_color ?? '#002019';
                         $imageSrc = $item->image ? asset('storage/' . $item->image) : asset('img/Kids1.png');
                     @endphp
                     <div onclick="openGalleryModal('{{ addslashes($item->title) }}', '{{ $imageSrc }}', '{{ addslashes($categoryName ?? 'Kegiatan') }}', '{{ addslashes($item->description ?? '') }}')"
@@ -194,7 +183,7 @@
                         </div>
                         <div class="p-3 sm:p-5 lg:p-6 flex flex-col flex-1">
                             <h3 class="font-semibold text-base sm:text-lg lg:text-2xl mb-2 leading-tight group-hover:text-[#fc6c29] transition"
-                                style="color: {{ $badgeBg === '#00c9a7' ? '#006b58' : ($badgeBg === '#ff9583' ? '#ac3323' : '#031636') }}">
+                                style="color: {{ $category?->text_color ?? '#031636' }}">
                                 {{ $item->title }}
                             </h3>
                             <p class="text-[#3c4a45] text-xs sm:text-sm lg:text-base leading-5 lg:leading-6 line-clamp-3 mb-4">{{ $item->description }}</p>
@@ -368,27 +357,9 @@
         }
 
         function createGalleryCard(item) {
-            let badgeBg = '#5ffbd6';
-            let badgeText = '#002019';
-            let titleColor = '#031636';
-
-            if (item.category === 'Eksperimen') {
-                badgeBg = '#00c9a7';
-                badgeText = '#002019';
-                titleColor = '#006b58';
-            } else if (item.category === 'Workshop') {
-                badgeBg = '#ff9583';
-                badgeText = '#87180c';
-                titleColor = '#ac3323';
-            } else if (item.category === 'Science Festival') {
-                badgeBg = '#745ffb';
-                badgeText = '#ffffff';
-                titleColor = '#52006b';
-            } else if (item.category === 'Roadshow') {
-                badgeBg = '#ff061b';
-                badgeText = '#ffffff';
-                titleColor = '#6b0000';
-            }
+            const badgeBg = item.color || '#5ffbd6';
+            const badgeText = item.text_color || '#002019';
+            const titleColor = item.text_color || '#031636';
 
             const div = document.createElement('div');
             div.className = 'gallery-item bg-[#fbf9f1] border-2 rounded-2xl overflow-hidden flex flex-col shadow-sm hover:-translate-y-1 hover:shadow-md transition duration-200 cursor-pointer group';

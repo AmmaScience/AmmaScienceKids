@@ -13,6 +13,11 @@ class GalleryController extends Controller
     public function index(Request $request): View|JsonResponse
     {
         $selectedCategory = $request->query('kategori', 'Semua');
+        $categories = GalleryCategory::query()
+            ->where('is_active', true)
+            ->ordered()
+            ->get();
+        $categoryMap = $categories->keyBy('name');
 
         $query = Gallery::query()->with('galleryCategory');
 
@@ -33,10 +38,13 @@ class GalleryController extends Controller
             $formattedItems = [];
 
             foreach ($galleries as $item) {
+                $category = $item->galleryCategory ?? $categoryMap->get($item->category);
                 $formattedItems[] = [
                     'id' => $item->id,
                     'title' => $item->title,
-                    'category' => $item->galleryCategory?->name ?? $item->category ?? 'Kegiatan',
+                    'category' => $category?->name ?? $item->category ?? 'Kegiatan',
+                    'color' => $category?->color ?? '#5ffbd6',
+                    'text_color' => $category?->text_color ?? '#002019',
                     'image' => $item->image ? asset('storage/'.$item->image) : asset('img/Kids1.png'),
                     'description' => $item->description ?? '',
                 ];
@@ -51,14 +59,10 @@ class GalleryController extends Controller
             ]);
         }
 
-        $categories = array_merge(
-            ['Semua'],
-            GalleryCategory::query()->orderBy('name')->pluck('name')->all(),
-        );
-
         return view('Galeri', [
             'galleries' => $galleries,
             'categories' => $categories,
+            'categoryMap' => $categoryMap,
             'selectedCategory' => $selectedCategory,
             'hasMore' => $galleries->hasMorePages(),
         ]);

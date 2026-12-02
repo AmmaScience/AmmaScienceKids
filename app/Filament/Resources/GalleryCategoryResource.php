@@ -39,6 +39,17 @@ class GalleryCategoryResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->unique(ignoreRecord: true),
+                        Forms\Components\ColorPicker::make('color')
+                            ->label('Warna Kategori')
+                            ->default('#00c9a7')
+                            ->required(),
+                        Forms\Components\ColorPicker::make('text_color')
+                            ->label('Warna Teks')
+                            ->default('#004f43')
+                            ->required(),
+                        Forms\Components\Toggle::make('is_active')
+                            ->label('Tampilkan di Galeri')
+                            ->default(true),
                     ])->columns(2),
             ]);
     }
@@ -46,12 +57,17 @@ class GalleryCategoryResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order')
             ->columns([
+                Tables\Columns\ColorColumn::make('color')
+                    ->label('Warna'),
                 Tables\Columns\TextColumn::make('name')
                     ->label('Nama Kategori')
                     ->searchable()
-                    ->sortable()
                     ->weight('bold'),
+                Tables\Columns\ToggleColumn::make('is_active')
+                    ->label('Aktif'),
                 Tables\Columns\TextColumn::make('slug')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('galleries_count')
