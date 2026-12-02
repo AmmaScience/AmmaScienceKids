@@ -6,6 +6,7 @@ use App\Filament\Resources\ProgramResource\Pages\EditProgram;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Gallery;
+use App\Models\GalleryCategory;
 use App\Models\Program;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -154,10 +155,37 @@ class ProgramAndGalleryFeatureTest extends TestCase
         $response->assertDontSee('Kunjungan Sekolah Ceria');
     }
 
+    public function test_gallery_filters_render_categories_in_order_and_hide_inactive_categories(): void
+    {
+        GalleryCategory::factory()->create([
+            'name' => 'Hidden Test Category',
+            'slug' => 'hidden-test-category',
+            'is_active' => false,
+        ]);
+
+        $response = $this->get('/galeri');
+
+        $response->assertOk();
+        $response->assertSeeInOrder([
+            'Semua',
+            'Adventure',
+            'Assessment',
+            'Life Skill',
+            'Playlab',
+            'Kids Journalism',
+            'Competition',
+            'Fun Science Fair',
+        ]);
+        $response->assertDontSee('Hidden Test Category');
+    }
+
     public function test_gallery_ajax_load_more_returns_json_structure(): void
     {
+        $category = GalleryCategory::query()->where('name', 'Eksperimen')->firstOrFail();
+
         Gallery::factory()->count(8)->create([
             'category' => 'Eksperimen',
+            'gallery_category_id' => $category->id,
         ]);
 
         $response = $this->getJson('/galeri?page=1');
@@ -165,7 +193,7 @@ class ProgramAndGalleryFeatureTest extends TestCase
         $response->assertStatus(200);
         $response->assertJsonStructure([
             'items' => [
-                '*' => ['id', 'title', 'category', 'image', 'description'],
+                '*' => ['id', 'title', 'category', 'color', 'text_color', 'image', 'description'],
             ],
             'has_more',
             'current_page',
@@ -174,6 +202,7 @@ class ProgramAndGalleryFeatureTest extends TestCase
         ]);
 
         $this->assertTrue($response->json('has_more'));
+        $this->assertSame('#00c9a7', $response->json('items.0.color'));
     }
 
     public function test_article_page_filters_by_category(): void
@@ -233,6 +262,7 @@ class ProgramAndGalleryFeatureTest extends TestCase
 
         $this->assertTrue($response->json('has_more'));
     }
+
     public function test_detail_page_shows_ended_label_instead_of_order_button(): void
     {
         $this->travelTo('2026-11-20 10:00:00');

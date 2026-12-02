@@ -35,7 +35,7 @@ class GalleryResource extends Resource
                             ->maxLength(255),
                         Forms\Components\Select::make('gallery_category_id')
                             ->label('Kategori Kegiatan')
-                            ->relationship('galleryCategory', 'name')
+                            ->options(fn (): array => GalleryCategory::query()->ordered()->pluck('name', 'id')->all())
                             ->searchable()
                             ->preload()
                             ->required(),
@@ -70,7 +70,7 @@ class GalleryResource extends Resource
                     ->weight('bold'),
                 Tables\Columns\SelectColumn::make('gallery_category_id')
                     ->label('Kategori')
-                    ->options(fn (): array => GalleryCategory::query()->orderBy('name')->pluck('name', 'id')->all())
+                    ->options(fn (): array => GalleryCategory::query()->ordered()->pluck('name', 'id')->all())
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Waktu Unggah')
@@ -80,7 +80,7 @@ class GalleryResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('gallery_category_id')
                     ->label('Kategori')
-                    ->relationship('galleryCategory', 'name'),
+                    ->options(fn (): array => GalleryCategory::query()->ordered()->pluck('name', 'id')->all()),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
