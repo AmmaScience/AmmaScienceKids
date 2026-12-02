@@ -80,7 +80,6 @@
                         <circle cx="60" cy="60" r="38" stroke="#a6fffe" stroke-width="1" stroke-dasharray="4 4"/>
                     </svg>
                 </div>
-                <div class="text-2xl mb-3">🔬</div>
                 <div class="relative inline-block mb-2">
                     <h1 class="font-display font-extrabold text-[#031636] text-4xl md:text-5xl tracking-tight"
                         style="font-variation-settings: 'YTLC' 500, 'wdth' 100">Jurnal Eksplorasi</h1>
