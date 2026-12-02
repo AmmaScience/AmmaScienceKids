@@ -8,6 +8,7 @@ use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
 
@@ -58,6 +59,9 @@ class GalleryCategoryResource extends Resource
     {
         return $table
             ->reorderable('sort_order')
+            ->reorderRecordsTriggerAction(fn (Action $action, bool $isReordering): Action => $action
+                ->button()
+                ->label($isReordering ? 'Selesai Mengurutkan' : 'Atur Urutan'))
             ->defaultSort('sort_order')
             ->columns([
                 Tables\Columns\ColorColumn::make('color')
