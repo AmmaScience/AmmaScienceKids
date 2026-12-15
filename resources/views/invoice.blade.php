@@ -236,30 +236,18 @@
                     <h4 class="font-display font-bold text-base">Informasi Pembayaran Bank Transfer</h4>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 gap-4">
                     
                     {{-- Bank BCA --}}
                     <div class="bg-white rounded-xl p-4 border border-gray-200/80 shadow-xs flex flex-col gap-1">
                         <span class="text-xs font-semibold text-gray-500">Bank BCA</span>
                         <div class="flex items-center justify-between">
-                            <span class="font-mono font-bold text-base sm:text-lg text-[#031636] tracking-wider">1234 5678 90</span>
-                            <button type="button" onclick="navigator.clipboard.writeText('1234567890'); alert('Nomor rekening BCA berhasil disalin!');" class="text-xs text-[#0c4185] hover:underline font-semibold no-print">
+                            <span class="font-mono font-bold text-base sm:text-lg text-[#031636] tracking-wider">2160 491 046</span>
+                            <button type="button" onclick="navigator.clipboard.writeText('2160491046'); alert('Nomor rekening BCA berhasil disalin!');" class="text-xs text-[#0c4185] hover:underline font-semibold no-print">
                                 Salin
                             </button>
                         </div>
-                        <span class="text-xs text-gray-600">a.n Amma Science Kids</span>
-                    </div>
-
-                    {{-- Bank Mandiri --}}
-                    <div class="bg-white rounded-xl p-4 border border-gray-200/80 shadow-xs flex flex-col gap-1">
-                        <span class="text-xs font-semibold text-gray-500">Bank Mandiri</span>
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono font-bold text-base sm:text-lg text-[#031636] tracking-wider">098 7654 321</span>
-                            <button type="button" onclick="navigator.clipboard.writeText('0987654321'); alert('Nomor rekening Mandiri berhasil disalin!');" class="text-xs text-[#0c4185] hover:underline font-semibold no-print">
-                                Salin
-                            </button>
-                        </div>
-                        <span class="text-xs text-gray-600">a.n Amma Science Kids</span>
+                        <span class="text-xs text-gray-600">a.n Dian Purwaningtyas</span>
                     </div>
 
                 </div>

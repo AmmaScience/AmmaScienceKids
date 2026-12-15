@@ -46,19 +46,19 @@ class OrderFlowTest extends TestCase
 
     public function test_ended_program_cannot_be_added_to_cart(): void
     {
-    $this->travelTo('2026-11-20 10:00:00');
+        $this->travelTo('2026-11-20 10:00:00');
 
-    $program = Program::factory()->create([
-        'start_date' => '2026-11-01',
-        'end_date' => '2026-11-19',
-    ]);
+        $program = Program::factory()->create([
+            'start_date' => '2026-11-01',
+            'end_date' => '2026-11-19',
+        ]);
 
-    $this->from(route('program.detail', $program->slug))
-        ->post(route('cart.add'), ['program_id' => $program->id])
-        ->assertRedirect(route('program.detail', $program->slug))
-        ->assertSessionHasErrors('program');
+        $this->from(route('program.detail', $program->slug))
+            ->post(route('cart.add'), ['program_id' => $program->id])
+            ->assertRedirect(route('program.detail', $program->slug))
+            ->assertSessionHasErrors('program');
 
-    $this->assertFalse(session()->has('cart'));
+        $this->assertFalse(session()->has('cart'));
     }
 
     public function test_program_can_still_be_added_on_its_end_date(): void
@@ -93,7 +93,7 @@ class OrderFlowTest extends TestCase
         $program = Program::factory()->create([
             'title' => 'Program Sudah Lewat',
             'end_date' => '2026-11-19',
-        ]); 
+        ]);
 
         $cart = [
             (string) $program->id => [
@@ -120,6 +120,7 @@ class OrderFlowTest extends TestCase
         $this->assertDatabaseCount('orders', 0);
         $this->assertArrayNotHasKey((string) $program->id, session('cart', []));
     }
+
     public function test_cart_rejects_quantities_above_the_per_program_limit(): void
     {
         $program = Program::create([
@@ -441,7 +442,9 @@ class OrderFlowTest extends TestCase
         $response->assertSee('Jelajah Tata Surya');
         $response->assertSee('87.500');
         $response->assertSee('Bank BCA');
-        $response->assertSee('Bank Mandiri');
+        $response->assertSee('2160 491 046');
+        $response->assertSee('Dian Purwaningtyas');
+        $response->assertDontSee('Bank Mandiri');
         $response->assertSee('Download Invoice');
         $response->assertSee('Konfirmasi Pembayaran via WhatsApp');
     }
