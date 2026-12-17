@@ -16,7 +16,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Roadshow Sekolah',
                 'slug' => 'roadshow-sekolah',
-                'category' => 'Program Anak',
+                'category' => 'Ekstrakulikuler Sekolah',
                 'target_age' => 'TK/RA, SD/MI',
                 'price' => 75000,
                 'image' => null,
@@ -26,7 +26,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Science Festival',
                 'slug' => 'science-festival',
-                'category' => 'Event Festival',
+                'category' => 'Science Fair',
                 'target_age' => 'TK/RA, SD/MI',
                 'price' => 125000,
                 'image' => null,
@@ -36,7 +36,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Family Learning Experience',
                 'slug' => 'family-learning-experience',
-                'category' => 'Family Learning',
+                'category' => 'Permainan Di Rumah',
                 'target_age' => 'TK/RA, SD/MI',
                 'price' => 150000,
                 'image' => null,
@@ -46,7 +46,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Eksplorasi Sains TK/RA',
                 'slug' => 'eksplorasi-sains-tk-ra',
-                'category' => 'Program Anak',
+                'category' => 'Ekstrakulikuler Sekolah',
                 'target_age' => 'TK/RA',
                 'price' => 60000,
                 'image' => null,
@@ -56,7 +56,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Young Scientist Lab SD/MI',
                 'slug' => 'young-scientist-lab-sd-mi',
-                'category' => 'Program Anak',
+                'category' => 'Ekstrakulikuler Sekolah',
                 'target_age' => 'SD/MI',
                 'price' => 85000,
                 'image' => null,
@@ -66,7 +66,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Workshop Guru & Ortu: Sains Kreatif',
                 'slug' => 'workshop-guru-dan-ortu-sains-kreatif',
-                'category' => 'Workshop Guru & Ortu',
+                'category' => 'Konsultasi Pola Asuh',
                 'target_age' => 'Homeschooling / PKBM',
                 'price' => 120000,
                 'image' => null,
@@ -76,7 +76,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Sains Mandiri Homeschooling',
                 'slug' => 'sains-mandiri-homeschooling',
-                'category' => 'Family Learning',
+                'category' => 'Permainan Di Rumah',
                 'target_age' => 'Homeschooling / PKBM',
                 'price' => 95000,
                 'image' => null,
@@ -86,7 +86,7 @@ class ProgramSeeder extends Seeder
             [
                 'title' => 'Kompetisi Sains Cilik AMMA',
                 'slug' => 'kompetisi-sains-cilik-amma',
-                'category' => 'Event Festival',
+                'category' => 'Science Fair',
                 'target_age' => 'SD/MI',
                 'price' => 50000,
                 'image' => null,

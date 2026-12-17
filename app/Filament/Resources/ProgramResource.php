@@ -42,13 +42,7 @@ class ProgramResource extends Resource
                             ->unique(ignoreRecord: true),
                         Forms\Components\Select::make('category')
                             ->label('Kategori Program')
-                            ->options([
-                                'Program Anak' => 'Program Anak',
-                                'Workshop Guru & Ortu' => 'Workshop Guru & Ortu',
-                                'Family Learning' => 'Family Learning',
-                                'Event Festival' => 'Event Festival',
-                                'Lainnya' => 'Lainnya',
-                            ])
+                            ->options(Program::categoryOptions())
                             ->searchable(),
                         Forms\Components\TextInput::make('target_age')
                             ->label('Target Usia')
@@ -131,13 +125,7 @@ class ProgramResource extends Resource
             ->filters([
                 Tables\Filters\SelectFilter::make('category')
                     ->label('Kategori')
-                    ->options([
-                        'Program Anak' => 'Program Anak',
-                        'Workshop Guru & Ortu' => 'Workshop Guru & Ortu',
-                        'Family Learning' => 'Family Learning',
-                        'Event Festival' => 'Event Festival',
-                        'Lainnya' => 'Lainnya',
-                    ]),
+                    ->options(Program::categoryOptions()),
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Status Aktif'),
             ])

@@ -226,14 +226,57 @@
                 </div>
             </div>
 
-            {{-- Bank Transfer Box --}}
-            <div class="bg-[#f8fafc] border border-gray-200/90 rounded-2xl p-6 flex flex-col gap-4">
+            {{-- Informasi Pembayaran (QRIS & Bank Transfer) --}}
+            <div class="bg-[#f8fafc] border border-gray-200/90 rounded-2xl p-6 flex flex-col gap-5">
                 
-                <div class="flex items-center gap-2.5 text-[#031636]">
-                    <svg class="w-5 h-5 text-[#0c4185]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
-                    </svg>
-                    <h4 class="font-display font-bold text-base">Informasi Pembayaran Bank Transfer</h4>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[#031636]">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-5 h-5 text-[#0c4185]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                        </svg>
+                        <h4 class="font-display font-bold text-base">Informasi Pembayaran</h4>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#e0f2fe] text-[#0c4185]">
+                        Metode Dipilih: {{ ($order->payment_method ?? 'qris') === 'bank_transfer' ? 'Transfer Bank' : 'QRIS' }}
+                    </span>
+                </div>
+
+                {{-- QRIS Section --}}
+                <div class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                    <div class="w-full max-w-[220px] shrink-0 bg-[#f8fafc] p-2.5 rounded-xl border border-gray-200">
+                        <img src="{{ asset('img/qris-amma-science-kids.jpg') }}"
+                             alt="QRIS AMMA SCIENCE KIDS"
+                             class="w-full h-auto rounded-lg object-contain">
+                    </div>
+
+                    <div class="flex-1 flex flex-col gap-2.5 text-xs sm:text-sm w-full">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-[#031636] text-base">Pembayaran QRIS</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d]">Instan</span>
+                        </div>
+
+                        <div class="bg-[#f8fafc] rounded-lg border border-gray-200/70 p-3 space-y-1 text-xs">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Nama Merchant</span>
+                                <span class="font-bold text-[#031636]">AMMA SCIENCE KIDS</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">NMID</span>
+                                <span class="font-mono font-semibold text-[#031636]">ID1026657274951</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Terminal/Kode</span>
+                                <span class="font-mono font-semibold text-[#031636]">A01</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Terima pembayaran QRIS dari mana saja (GoPay, BCA, Mandiri, BNI, BRI, dan bank/e-wallet lainnya).
+                        </p>
+                        <p class="text-xs text-[#0f766e] font-medium">
+                            Pindai kode QR di atas, lalu simpan/unggah bukti pembayaran untuk konfirmasi via WhatsApp.
+                        </p>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 gap-4">
@@ -252,9 +295,9 @@
 
                 </div>
 
-                {{-- Alert Notification inside Bank Box --}}
+                {{-- Alert Notification inside Payment Box --}}
                 <div class="bg-[#ccfbf1] text-[#0f766e] border border-[#99f6e4] rounded-xl p-3 text-xs text-center font-medium">
-                    Mohon konfirmasi via WhatsApp setelah melakukan transfer dengan menyertakan bukti bayar.
+                    Mohon konfirmasi via WhatsApp setelah melakukan pembayaran dengan menyertakan bukti bayar.
                 </div>
 
             </div>

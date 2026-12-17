@@ -82,8 +82,10 @@
             
             <div class="flex flex-col lg:flex-row items-start gap-8 w-full">
                 
-                {{-- LEFT COLUMN: DETAIL PEMESAN --}}
-                <div class="w-full lg:flex-1 bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+                {{-- LEFT COLUMN: DETAIL PEMESAN & METODE PEMBAYARAN --}}
+                <div class="w-full lg:flex-1 flex flex-col gap-6">
+
+                    <div class="bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-sm flex flex-col gap-6">
                     
                     {{-- Form Header --}}
                     <div class="flex items-center gap-3 border-b border-gray-100 pb-4">
@@ -166,6 +168,110 @@
                                   rows="3"
                                   placeholder="Misal: Alergi bahan tertentu, usia anak, preferensi jadwal, dll."
                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-[#f8fafc] text-sm text-[#031636] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0c4185] focus:border-transparent transition resize-none">{{ old('notes') }}</textarea>
+                    </div>
+
+                    </div>
+
+                    {{-- METODE PEMBAYARAN --}}
+                    @php
+                        $selectedPaymentMethod = old('payment_method', 'qris');
+                    @endphp
+                    <div class="bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+                        <div class="flex items-center gap-3 border-b border-gray-100 pb-4">
+                            <div class="w-10 h-10 rounded-xl bg-[#fef3c7] text-[#b45309] flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-[#031636] text-xl">Metode Pembayaran</h2>
+                                <p class="text-xs text-gray-500 mt-0.5">Pilih metode pembayaran yang paling nyaman untuk Anda.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <label class="relative flex items-start gap-3 p-4 rounded-2xl border-2 cursor-pointer transition {{ $selectedPaymentMethod === 'qris' ? 'border-[#0c4185] bg-[#f0f7ff]' : 'border-gray-200 bg-[#f8fafc] hover:border-gray-300' }}" data-payment-card="qris">
+                                <input type="radio"
+                                       name="payment_method"
+                                       value="qris"
+                                       class="mt-1 h-4 w-4 text-[#0c4185] focus:ring-[#0c4185]"
+                                       @checked($selectedPaymentMethod === 'qris')>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-bold text-sm text-[#031636]">QRIS</span>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d]">Instan</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">GoPay, BCA, Mandiri, BNI, BRI &amp; e-wallet lainnya</p>
+                                </div>
+                            </label>
+
+                            <label class="relative flex items-start gap-3 p-4 rounded-2xl border-2 cursor-pointer transition {{ $selectedPaymentMethod === 'bank_transfer' ? 'border-[#0c4185] bg-[#f0f7ff]' : 'border-gray-200 bg-[#f8fafc] hover:border-gray-300' }}" data-payment-card="bank_transfer">
+                                <input type="radio"
+                                       name="payment_method"
+                                       value="bank_transfer"
+                                       class="mt-1 h-4 w-4 text-[#0c4185] focus:ring-[#0c4185]"
+                                       @checked($selectedPaymentMethod === 'bank_transfer')>
+                                <div class="flex-1">
+                                    <span class="font-bold text-sm text-[#031636]">Transfer Bank</span>
+                                    <p class="text-xs text-gray-600 mt-1">Transfer manual ke rekening Bank BCA</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        {{-- Detail QRIS --}}
+                        <div id="paymentPanelQris" class="{{ $selectedPaymentMethod === 'qris' ? '' : 'hidden' }} bg-[#f8fafc] border border-gray-200 rounded-2xl p-5 sm:p-6">
+                            <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                                <div class="w-full max-w-[260px] shrink-0 bg-white p-3 rounded-2xl border border-gray-200 shadow-sm">
+                                    <img src="{{ asset('img/qris-amma-science-kids.jpg') }}"
+                                         alt="QRIS AMMA SCIENCE KIDS"
+                                         class="w-full h-auto rounded-xl object-contain">
+                                </div>
+
+                                <div class="flex-1 flex flex-col gap-3 text-sm w-full">
+                                    <div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0c4185]/10 text-[#0c4185] mb-2">
+                                            QRIS Standar Pembayaran Nasional
+                                        </span>
+                                        <h3 class="font-display font-bold text-lg text-[#031636]">AMMA SCIENCE KIDS</h3>
+                                    </div>
+
+                                    <div class="bg-white rounded-xl border border-gray-200/80 p-3.5 space-y-1.5 text-xs sm:text-sm">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-gray-500">Nama Merchant</span>
+                                            <span class="font-bold text-[#031636]">AMMA SCIENCE KIDS</span>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-gray-500">NMID</span>
+                                            <span class="font-mono font-semibold text-[#031636]">ID1026657274951</span>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-gray-500">Terminal/Kode</span>
+                                            <span class="font-mono font-semibold text-[#031636]">A01</span>
+                                        </div>
+                                    </div>
+
+                                    <p class="text-xs text-gray-600 leading-relaxed">
+                                        <strong>Keterangan:</strong> Terima pembayaran QRIS dari mana saja (GoPay, BCA, Mandiri, BNI, BRI, dan bank/e-wallet lainnya).
+                                    </p>
+
+                                    <div class="bg-[#ccfbf1] text-[#0f766e] border border-[#99f6e4] rounded-xl p-3 text-xs leading-relaxed font-medium">
+                                        <strong>Instruksi:</strong> Pindai kode QR di samping menggunakan aplikasi e-wallet atau mobile banking Anda, lalu simpan/unggah bukti pembayaran untuk konfirmasi melalui WhatsApp admin setelah pesanan dibuat.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Detail Transfer Bank --}}
+                        <div id="paymentPanelBank" class="{{ $selectedPaymentMethod === 'bank_transfer' ? '' : 'hidden' }} bg-[#f8fafc] border border-gray-200 rounded-2xl p-5 flex flex-col gap-3">
+                            <div class="bg-white rounded-xl p-4 border border-gray-200/80 flex flex-col gap-1">
+                                <span class="text-xs font-semibold text-gray-500">Bank BCA</span>
+                                <span class="font-mono font-bold text-base sm:text-lg text-[#031636] tracking-wider">2160 491 046</span>
+                                <span class="text-xs text-gray-600">a.n Dian Purwaningtyas</span>
+                            </div>
+                            <div class="bg-[#ccfbf1] text-[#0f766e] border border-[#99f6e4] rounded-xl p-3 text-xs leading-relaxed font-medium">
+                                Setelah melakukan transfer, simpan bukti pembayaran dan konfirmasikan melalui WhatsApp admin.
+                            </div>
+                        </div>
                     </div>
 
                 </div>
@@ -262,6 +368,24 @@
 
     {{-- SHARED FOOTER --}}
     @include('partials.footer')
+
+    <script>
+        document.querySelectorAll('input[name="payment_method"]').forEach((radio) => {
+            radio.addEventListener('change', () => {
+                const isQris = radio.value === 'qris';
+                document.getElementById('paymentPanelQris')?.classList.toggle('hidden', !isQris);
+                document.getElementById('paymentPanelBank')?.classList.toggle('hidden', isQris);
+
+                document.querySelectorAll('[data-payment-card]').forEach((card) => {
+                    const active = card.dataset.paymentCard === radio.value;
+                    card.classList.toggle('border-[#0c4185]', active);
+                    card.classList.toggle('bg-[#f0f7ff]', active);
+                    card.classList.toggle('border-gray-200', !active);
+                    card.classList.toggle('bg-[#f8fafc]', !active);
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>
