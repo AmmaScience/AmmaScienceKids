@@ -66,6 +66,10 @@ class OrderResource extends Resource
                         Forms\Components\TextInput::make('customer_email')
                             ->label('Email')
                             ->disabled(),
+                        Forms\Components\TextInput::make('payment_method')
+                            ->label('Metode Pembayaran')
+                            ->formatStateUsing(fn (?string $state): string => $state === 'bank_transfer' ? 'Transfer Bank (BCA)' : 'QRIS')
+                            ->disabled(),
                         Forms\Components\TextInput::make('total_amount')
                             ->label('Total Pembayaran')
                             ->disabled()

@@ -11,6 +11,31 @@ class Program extends Model
     /** @use HasFactory<ProgramFactory> */
     use HasFactory;
 
+    /**
+     * Daftar kategori program resmi Amma Science Kids.
+     *
+     * @var list<string>
+     */
+    public const CATEGORIES = [
+        'Mosqhooling',
+        'Ekstrakulikuler Sekolah',
+        'Event',
+        'Pemetaan Potensi Anak',
+        'Permainan Di Rumah',
+        'Konsultasi Pola Asuh',
+        'Science Fair',
+    ];
+
+    /**
+     * Opsi kategori untuk select form & filter.
+     *
+     * @return array<string, string>
+     */
+    public static function categoryOptions(): array
+    {
+        return array_combine(self::CATEGORIES, self::CATEGORIES);
+    }
+
     protected $fillable = [
         'title',
         'slug',

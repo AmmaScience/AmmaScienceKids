@@ -380,12 +380,14 @@ class OrderFlowTest extends TestCase
                 'customer_phone' => '081234567890',
                 'customer_email' => 'budi.santoso@email.com',
                 'notes' => 'Tolong sesi pagi hari jam 09.00 WIB.',
+                'payment_method' => 'qris',
             ]);
 
         $this->assertDatabaseHas('orders', [
             'customer_name' => 'Bapak Budi Santoso',
             'customer_phone' => '081234567890',
             'customer_email' => 'budi.santoso@email.com',
+            'payment_method' => 'qris',
             'subtotal' => 85000,
             'total_amount' => 85000,
             'status' => 'menunggu_pembayaran',
@@ -444,6 +446,10 @@ class OrderFlowTest extends TestCase
         $response->assertSee('Bank BCA');
         $response->assertSee('2160 491 046');
         $response->assertSee('Dian Purwaningtyas');
+        $response->assertSee('AMMA SCIENCE KIDS');
+        $response->assertSee('ID1026657274951');
+        $response->assertSee('A01');
+        $response->assertSee('qris-amma-science-kids.jpg');
         $response->assertDontSee('Bank Mandiri');
         $response->assertSee('Download Invoice');
         $response->assertSee('Konfirmasi Pembayaran via WhatsApp');

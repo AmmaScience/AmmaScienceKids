@@ -104,6 +104,7 @@ class CheckoutController extends Controller
             'customer_phone' => 'required|string|max:50',
             'customer_email' => 'required|email|max:255',
             'notes' => 'nullable|string|max:1000',
+            'payment_method' => 'nullable|in:qris,bank_transfer',
         ]);
 
         $order = DB::transaction(function () use ($cart, $validated) {
@@ -128,6 +129,7 @@ class CheckoutController extends Controller
                 'customer_phone' => $validated['customer_phone'],
                 'customer_email' => $validated['customer_email'],
                 'notes' => $validated['notes'] ?? null,
+                'payment_method' => $validated['payment_method'] ?? 'qris',
                 'subtotal' => $subtotal,
                 'service_fee' => $serviceFee,
                 'total_amount' => $totalAmount,

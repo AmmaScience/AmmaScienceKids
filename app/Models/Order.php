@@ -18,6 +18,7 @@ class Order extends Model
         'customer_phone',
         'customer_email',
         'notes',
+        'payment_method',
         'subtotal',
         'service_fee',
         'total_amount',

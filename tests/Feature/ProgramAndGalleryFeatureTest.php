@@ -29,20 +29,24 @@ class ProgramAndGalleryFeatureTest extends TestCase
     {
         Program::factory()->create([
             'title' => 'Program Robotika Cilik',
-            'category' => 'Program Anak',
+            'category' => 'Mosqhooling',
             'is_active' => true,
         ]);
 
         Program::factory()->create([
             'title' => 'Festival Sains Seru',
-            'category' => 'Event Festival',
+            'category' => 'Science Fair',
             'is_active' => true,
         ]);
 
-        $response = $this->get('/program?kategori=Program+Anak');
+        $response = $this->get('/program?kategori=Mosqhooling');
 
         $response->assertStatus(200);
         $response->assertSee('Program Robotika Cilik');
+        $response->assertSee('Ekstrakulikuler Sekolah');
+        $response->assertSee('Pemetaan Potensi Anak');
+        $response->assertSee('Permainan Di Rumah');
+        $response->assertSee('Konsultasi Pola Asuh');
         $response->assertDontSee('Festival Sains Seru');
     }
 

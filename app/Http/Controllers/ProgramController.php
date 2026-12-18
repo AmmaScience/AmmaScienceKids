@@ -54,13 +54,7 @@ class ProgramController extends Controller
 
         $programs = $query->get();
 
-        $categories = [
-            'Semua Program',
-            'Program Anak',
-            'Workshop Guru & Ortu',
-            'Family Learning',
-            'Event Festival',
-        ];
+        $categories = array_merge(['Semua Program'], Program::CATEGORIES);
 
         $availableAges = [
             'TK/RA',
